@@ -17,5 +17,23 @@ Commit: [Member roles has been created.](https://github.com/t4h4/Core-Identity-A
 ````c#
 public string Id { get; set; } // guncelleme yapabilmek icin id'ye ihtiyac var. kullanicinin rolunu degistirmek icin. kullaniciya gosterilmeyecek.
 ````
+Commit: [User role update added.](https://github.com/t4h4/Core-Identity-App/commit/ba844588e312d08085c7267cbfd1eba3f76ab60b)
+* public IActionResult RoleUpdate(string id) ile güncellenilecek rol, ilgili view ekranına gönderildiğinde; IdentityRole ve RoleViewModel property'lerinin eşlenmesi lazım. 
+````c#
+public IActionResult RoleUpdate(string id)
+        {
+            AppRole role = roleManager.FindByIdAsync(id).Result;
 
+            if (role != null)
+            {
+                return View(role.Adapt<RoleViewModel>()); // mapster yardimiyla ayni isimlere sahip propertyler otomatik eslenecek. IdentityRole'de de name ve id var, RoleViewModel'de de name ve id var esleniyor. esliyoruz cunku olusturdugumuz guncelleme sayfasi RoleViewModel yapisiyla olusturulacak.
+            }
+
+            return RedirectToAction("Roles");
+        }
+````
+* RoleUpdate.cshtml ekranında Id kullanıcıya gösterilmeyeceğinden dolayı hidden işaretlendi. 
+````cshtml
+<input type="hidden" asp-for="Id" /> @*id gosterilmeyecegi icin hidden. ama kullanici submit ettiginde id yakalanacak.*@
+````
 
