@@ -11,3 +11,11 @@ public BaseController(UserManager<AppUser> userManager, SignInManager<AppUser> s
 ````c#
 public AdminController(UserManager<AppUser> userManager, RoleManager<AppRole> roleManager) : base(userManager, null, roleManager) // signInManager istiyor lakin burada kullanmaya gerek yok o yuzden null giriyoruz.
 ````
+Commit: [Member roles has been created.](https://github.com/t4h4/Core-Identity-App/commit/d454b2f5bdeb74b7029670c0724531227a3586e1)
+* Rollerin görüntülendiği sayfa ve rol oluşturma sayfası oluşturuldu.
+* Rol oluşturmada Id kullanılmadığı halde kullanıcının rolünü güncellemek, değiştirmek için RoleViewModel'e Id eklendi. 
+````c#
+public string Id { get; set; } // guncelleme yapabilmek icin id'ye ihtiyac var. kullanicinin rolunu degistirmek icin. kullaniciya gosterilmeyecek.
+````
+
+
