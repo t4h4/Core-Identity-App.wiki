@@ -36,4 +36,6 @@ public IActionResult RoleUpdate(string id)
 ````cshtml
 <input type="hidden" asp-for="Id" /> @*id gosterilmeyecegi icin hidden. ama kullanici submit ettiginde id yakalanacak.*@
 ````
+Commit: [Assigning roles to member users.](https://github.com/t4h4/Core-Identity-App/commit/f5e592d18b608f61ac264dafdb7758f2f0fe4c29)
 
+* Üye kullanıcılara rol atama ve rol kaldırma işlemlerinin yapıldığı endpoint hazırlandı. 
