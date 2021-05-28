@@ -39,3 +39,5 @@ public IActionResult RoleUpdate(string id)
 Commit: [Assigning roles to member users.](https://github.com/t4h4/Core-Identity-App/commit/f5e592d18b608f61ac264dafdb7758f2f0fe4c29)
 
 * Üye kullanıcılara rol atama ve rol kaldırma işlemlerinin yapıldığı endpoint hazırlandı. 
+Commit: [AspNetUserClaims based authorization](https://github.com/t4h4/Core-Identity-App/commit/0b43724b6e1218ab4019528355ff90c6e0ffecbb)
+* Kullanıcıların yalnızca ilgili içeriğe 30 gün boyunca erişebilme imkanını sağlayan bir yapı oluşturuldu.
